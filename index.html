@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architectural Core Specification | ZPCB Framework</title>
+    <style>
+        /* Colorway derived precisely from Reveritas White Logo.jpg */
+        :root {
+            --bg-color-top: #0e1e35;
+            --bg-color-bottom: #1c1441;
+            --surface-color: #1a233b;
+            --surface-accent: #242f52;
+            --border-color: #313c54;
+            --text-primary: #e8e8e8;
+            --text-secondary: #adb6c4;
+            --accent-color: #34c0f1;
+            --accent-purple: #8b5cf6;
+            
+            --font-serif: 'Playfair Display', Georgia, Cambria, "Times New Roman", Times, serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(to bottom, var(--bg-color-top), var(--bg-color-bottom));
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.8;
+            padding: 4rem 2rem;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2.5rem;
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--accent-color);
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-family: var(--font-serif);
+            font-size: 1.65rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-top: 4rem;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.01em;
+            border-left: 2px solid var(--accent-color);
+            padding-left: 1rem;
+        }
+
+        h3 {
+            font-family: var(--font-sans);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Technical Equation Block */
+        .equation-box {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .equation {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: 0.03em;
+        }
+
+        .equation var {
+            font-style: italic;
+            font-family: var(--font-serif);
+        }
+
+        .equation sub {
+            font-size: 0.9rem;
+            font-family: var(--font-sans);
+            color: var(--text-secondary);
+        }
+
+        .equation-legend {
+            max-width: 550px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        .equation-legend ul {
+            list-style: none;
+        }
+
+        .equation-legend li {
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .equation-legend var {
+            font-family: var(--font-mono);
+            color: var(--accent-color);
+            font-weight: 600;
+            font-style: normal;
+            min-width: 90px;
+            display: inline-block;
+        }
+
+        /* Callout Text blocks */
+        .statement-card {
+            background: linear-gradient(135deg, var(--surface-color) 0%, rgba(26, 35, 59, 0.4) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .statement-card p {
+            margin-bottom: 0;
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            color: var(--text-primary);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .statement-card span {
+            color: var(--accent-color);
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        /* Table Styling */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin: 3rem 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        th {
+            background-color: var(--surface-accent);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(26, 35, 59, 0.4);
+        }
+
+        td strong {
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        /* CSS-Based Architecture Flowchart Diagram (Replacing ASCII) */
+        .diagram-container {
+            background-color: rgba(14, 30, 53, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .diagram-node {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.25rem 2rem;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .diagram-node .node-title {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .diagram-node .node-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .diagram-node.client {
+            border-color: rgba(232, 232, 232, 0.3);
+        }
+
+        .diagram-node.data-plane {
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .diagram-node.control-plane {
+            border-left: 4px solid var(--accent-purple);
+        }
+
+        .diagram-edge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            text-align: center;
+        }
+
+        .diagram-edge.interface-bus {
+            width: 100%;
+            max-width: 450px;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            border-left: 2px dashed var(--border-color);
+            border-right: 2px dashed var(--border-color);
+            position: relative;
+        }
+
+        .diagram-edge.interface-bus::before,
+        .diagram-edge.interface-bus::after {
+            content: "↕";
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            display: block;
+        }
+
+        .bus-label {
+            margin: 0.25rem 0;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .arrow-down {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin: 0.25rem 0;
+        }
+
+        footer {
+            margin-top: 6rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        footer span {
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 2rem 1rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.35rem;
+            }
+            .equation {
+                font-size: 1.3rem;
+            }
+            .diagram-node {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="subtitle">Zero-Persistence Cryptographic Boundary Framework</div>
+            <h1>The Architectural Core Specification</h1>
+        </header>
+
+        <main>
+            <section>
+                <h2>The Structural Abstraction: Brains vs. Brawn</h2>
+                <p>To bring a system to a known, provable security posture, we must completely discard the legacy mindset where network locality dictates trust[cite: 2]. The architecture splits the system topology into two distinct logical domains with a heavily isolated interface between them[cite: 2].</p>
+                
+                <h3>The ZPCB Data Plane</h3>
+                <p>The relatively lean, high-speed execution layer that sits directly in the user's data path[cite: 2]. It comprises the stateless proxies, gateways, and transient memory workspaces that handle high-volume transit of raw network workloads[cite: 2]. The data plane never stores or retains identity-bearing data at rest; it processes traffic and drops state the moment a session ends[cite: 2]. </p>
+                <p>In aerospace terms: a compromised proxy handling DPD file transit should never be able to contaminate the policy engine governing what gets released to a prime contractor[cite: 2]. That separation is architectural, not administrative[cite: 2].</p>
+
+                <h3>The ZPCB Control Plane</h3>
+                <p>The authoritative, highly secured decision layer of the network[cite: 2]. It does not handle raw network traffic directly[cite: 2]. Instead, it is responsible for ingesting identity telemetry, evaluating organizational security policies, and managing the lifecycle of cryptographic credentials in real time[cite: 2].</p>
+                
+                <p><strong>The control plane evaluates the following policy equation for every inbound request[cite: 2]:</strong></p>
+
+                <div class="equation-box">
+                    <div class="equation">
+                        <var>A</var><sub>decision</sub> = <var>f</var>(<var>T</var><sub>user</sub>, <var>T</var><sub>device</sub>, <var>R</var><sub>context</sub>)
+                    </div>
+                    <div class="equation-legend">
+                        <ul>
+                            <li><var>T<sub>user</sub></var> <span>= Cryptographically verified identity of the user or application[cite: 2]</span></li>
+                            <li><var>T<sub>device</sub></var> <span>= Hardware integrity state of the connecting node[cite: 2]</span></li>
+                            <li><var>R<sub>context</sub></var> <span>= Computed real-time risk score of the activity[cite: 2]</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p>The data plane is entirely blind to why a decision is made[cite: 2]. It simply executes the temporary, ephemeral parameters pushed down to it by the control plane[cite: 2].</p>
+            </section>
+
+            <section>
+                <h2>Operational Significance</h2>
+                <p>The separation of the control plane from the data plane is not merely a cybersecurity design choice[cite: 2]. It is a business continuity mechanism[cite: 2].</p>
+                <p>In traditional architectures, operational trust and network access are tightly coupled[cite: 2]. When trust becomes uncertain, production slows, approvals stall, and engineering teams are forced into manual verification cycles[cite: 2]. By centralizing trust decisions within the control plane and reducing the data plane to a stateless execution layer, organizations gain the ability to modify policy, revoke access, quarantine workloads, and validate transactions without disrupting manufacturing operations[cite: 2].</p>
+                
+                <div class="statement-card">
+                    <p>Machines continue producing. Engineers continue designing.<span>Trust decisions continue to adapt. Without requiring production to stop[cite: 2].</span></p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Trust-Time Compression</h2>
+                <p>Every engineering organization experiences a hidden delay between knowledge and action[cite: 2]. A design may be complete, a revision may be approved, or a component may be ready for manufacture; yet production remains paused while participants verify identities, validate revisions, confirm approvals, and establish confidence[cite: 2]. This delay is <strong>trust latency</strong>[cite: 2].</p>
+                <p>The ZPCB architecture compresses trust latency by converting trust from a manual administrative process into a continuously evaluated technical state[cite: 2]. As trust-state confidence increases, organizations spend less time waiting for certainty and more time executing[cite: 2].</p>
+                <p>The objective is not merely to secure transactions[cite: 2]. The objective is faster decisions[cite: 2].</p>
+            </section>
+
+            <section>
+                <h2>Strict Privilege Isolation: Preventing the Internal Cascade</h2>
+                <p>The dominant vulnerability in traditional architectures is lateral movement[cite: 2]. Once an adversary gains access to a single public-facing server, they can traverse the entire internal network[cite: 2]. An effective architecture must isolate system structures and interfaces so that exploitation at an outer layer cannot escalate into a system-wide compromise[cite: 2].</p>
+                <p>Because data plane components—proxies, load balancers, transit gateways—are exposed directly to hostile external traffic, they must be structurally assumed to be compromised at some point[cite: 2]. ZPCB addresses this with a strict one-way trust boundary: <strong>the data plane is completely forbidden from commanding or configuring the control plane</strong>[cite: 2].</p>
+                <p>The interface between the control and data planes is designed to mirror the strict isolation of the user-space and kernel-space boundary in operating system design[cite: 2]. Any message crossing from the data plane into the control plane is treated as unvalidated, potentially tainted input[cite: 2]. The control plane validates these signals using a private, non-public PKI[cite: 2]. If a data plane instance begins showing anomalous behavioral patterns, the control plane immediately revokes its leased tokens, excising it from the cluster before an adversary can leverage it for lateral movement[cite: 2].</p>
+
+                <h3>The Revocation Advantage</h3>
+                <p>Token revocation is not only a security response mechanism—it is an operational capability with direct significance in aerospace manufacturing[cite: 2]. When a design change is authorized mid-production, organizations need the ability to revoke a supplier's access to a specific file revision after delivery, ensuring that outdated geometry cannot continue to be referenced or manufactured against[cite: 2].</p>
+                <p>Traditional architectures cannot recall what has already been transmitted[cite: 2]. Once a file is delivered, it persists[cite: 2]. ZPCB's ephemeral credential model means that access to any given revision state is time-bounded by design—access expires, access can be terminated, and the record of that termination is cryptographically immutable[cite: 2].</p>
+            </section>
+
+            <section>
+                <h2>Component Blueprints and Design Patterns</h2>
+                <p>Rather than monolithic blocks, ZPCB breaks its design into modular components that enforce boundaries close to the workload[cite: 2]. The following diagram represents the canonical request flow through the boundary layer[cite: 2]:</p>
+
+                <!-- Clean CSS Flowchart built from Reveritas White Logo.jpg palette elements -->
+                <div class="diagram-container">
+                    <div class="diagram-node client">
+                        <div class="node-title">UNTRUSTED CLIENT</div>
+                        <div class="node-desc">External Request Origin</div>
+                    </div>
+                    
+                    <div class="diagram-edge">
+                        <span class="arrow-down">↓</span>
+                        <span>v (HTTPS / TLS)</span>
+                    </div>
+                    
+                    <div class="diagram-node data-plane">
+                        <div class="node-title">ZPCB DATA PLANE</div>
+                        <div class="node-desc">(Identity-Aware Proxy)</div>
+                    </div>
+                    
+                    <div class="diagram-edge interface-bus">
+                        <div class="bus-label"><strong>1. Request Auth</strong> (gRPC)</div>
+                        <div class="bus-label"><strong>2. Push Ephemeral</strong> Policy / Headers</div>
+                    </div>
+                    
+                    <div class="diagram-node control-plane">
+                        <div class="node-title">ZPCB CONTROL PLANE</div>
+                        <div class="node-desc">(Policy Engine + Automated Data Stores)</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Architecture-to-Outcome Mapping</h2>
+                <p>Every technical design pattern implemented within the framework directly anchors back to a foundational business optimization outcome:</p>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Architecture Element[cite: 2]</th>
+                                <th>Executive KPI[cite: 2]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Stateless data plane[cite: 2]</td>
+                                <td><strong>Reduced liability exposure</strong>[cite: 2]</td>
+                            </tr>
+                            <tr>
+                                <td>Continuous authorization[cite: 2]</td>
+                                <td><strong>Faster approval cycles</strong>[cite: 2]</td>
+                            </tr>
+                            <tr>
+                                <td>Ephemeral credentials[cite: 2]</td>
+                                <td><strong>Reduced breach impact and revision recall capability</strong>[cite: 2]</td>
+                            </tr>
+                            <tr>
+                                <td>Identity-aware access[cite: 2]</td>
+                                <td><strong>Fewer production interruptions</strong>[cite: 2]</td>
+                            </tr>
+                            <tr>
+                                <td>Automated trust-state evaluation[cite: 2]</td>
+                                <td><strong>Reduced engineering wait time</strong>[cite: 2]</td>
+                            </tr>
+                            <tr>
+                                <td>Cryptographic audit log generation[cite: 2]</td>
+                                <td><strong>Faster audit preparation and defensible chain of custody</strong>[cite: 2]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2>The Economics of Certainty</h2>
+                <p>Traditional cybersecurity measures risk[cite: 2]. ZPCB measures certainty[cite: 2].</p>
+                <p>The organization capable of establishing certainty faster than its competitors can move from design to production with fewer delays, fewer validation cycles, and lower operational friction[cite: 2]. Every trust decision that is answered architecturally—rather than administratively—compresses the interval between design release and first-article acceptance[cite: 2].</p>
+                <p>The measurable outcomes are concrete: reduced days-to-first-article acceptance, fewer supplier qualification delays, accelerated DPD release cycles, and audit preparation measured in hours rather than weeks[cite: 2]. These are not projections - they are the natural consequence of replacing manual verification with verified state[cite: 2].</p>
+
+                <div class="statement-card">
+                    <p>Certainty is not a security feature.<span>It is a manufacturing capability[cite: 2].</span></p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            REVERITAS &middot; POWERED BY ZPCB &middot; <span>ARCHITECTURAL CORE SPECIFICATION</span>[cite: 2]
+        </footer>
+    </div>
+
+</body>
+</html>
